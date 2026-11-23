@@ -41,9 +41,11 @@ _(empty)_
 | messenger-all-social | Messenger - All Social Apps | live | Social | | com.allmessages.messengerapp.allinonesocialmediaapps | `producation/Messenger_sc_29_12_2025` |
 | noys-music-video-maker | Noys - Music Video Maker | live | Gallery & Media | | vishow.musical.video.maker.editor | — (earlier app, source not in workspace; content from its Play listing) |
 | messenger-sms-text | Messenger - SMS Text Messages | live | Messaging | | com.bluemessages.smstextingapp | `producation/BlueMessage/BlueMessages - Voucher` |
+| gallery-lock | Gallery | live | Gallery & Media | | com.gallery.hidephotovideo.gallerylock | `producation/GalleryInjection/DEV/GalleryInspection` |
+| video-meeting | Meeting - Video Meeting | live | Productivity | | com.onlinemeeting.zoummeetingvideoconfrance | `producation/VideoMettinEascape/OLD/Video Meeting - Escape Lab` |
 <!-- registry:end -->
 
-**Totals:** 14 apps: 13 live · 1 in progress.
+**Totals:** 16 apps: 15 live · 1 in progress.
 
 ---
 
@@ -67,6 +69,8 @@ Apps that were deliberately removed or skipped. Before adding a new project, che
 
 Newest first. One line per change to the project list.
 
+- **2026-11-23:** Added `video-meeting` (Meeting - Video Meeting, live). Source is `producation/VideoMettinEascape/OLD/Video Meeting - Escape Lab` (v2.8).
+- **2026-11-23:** Added `gallery-lock` (Gallery, live). Source is `producation/GalleryInjection/DEV/GalleryInspection` (v2.4).
 - **2026-11-02:** Added `messenger-sms-text` (Messenger - SMS Text Messages, live). Source is `producation/BlueMessage` (BlueMessages, v3.4).
 - **2026-11-02:** Removed `voice-recorder` (Voice Recorder, completed); owner asked to remove. Moved to Excluded.
 - **2026-10-02:** Added `noys-music-video-maker` (Noys - Music Video Maker, live). It's an earlier app with no local source, so its content comes from the owner's Google Play listing.
