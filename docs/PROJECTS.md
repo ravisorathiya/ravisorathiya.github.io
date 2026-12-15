@@ -27,7 +27,7 @@ _(empty)_
 <!-- registry:start (parsed by scripts/check-projects.mjs; keep the table format) -->
 | Slug | Title | Status | Type | Featured | Play package | Source folder |
 | --- | --- | --- | --- | --- | --- | --- |
-| pdf-reader | PDF Reader & Editor | in-progress | Productivity | yes | — | `development/ongoing/PDFReaderOrigin` |
+| pdf-reader | PDF Reader - PDF Converter | live | Productivity | yes | com.pdfmaker.imagetopdf.converter | `development/completed/PDFReader/Latest/PDFReaderOrigin` |
 | phone-call | Phone Call | live | Dialer & Contacts | yes | com.phonecall.phone.contact.callerdialer | `producation/PhoneCall_ZombiApp/1.7/PhoneCall_ZombiApp` |
 | messages-compose | Messages | live | Messaging | yes | com.message.textmessenger.smsapp | `producation/Message/1.1/Messages_tiana_15_05_2026` |
 | gallery-pro | Gallery - Photo Gallery | live | Gallery & Media | yes | com.gallery.picturegalleryapp.gallerypro | `producation/GalleryPro/1.4/Gallery_splash_02_04_2026` |
@@ -45,7 +45,7 @@ _(empty)_
 | video-meeting | Meeting - Video Meeting | live | Productivity | | com.onlinemeeting.zoummeetingvideoconfrance | `producation/VideoMettinEascape/OLD/Video Meeting - Escape Lab` |
 <!-- registry:end -->
 
-**Totals:** 16 apps: 15 live · 1 in progress.
+**Totals:** 16 apps, all live.
 
 ---
 
@@ -69,6 +69,7 @@ Apps that were deliberately removed or skipped. Before adding a new project, che
 
 Newest first. One line per change to the project list.
 
+- **2026-12-15:** `pdf-reader` is now live on Google Play as **PDF Reader - PDF Converter** (`com.pdfmaker.imagetopdf.converter`, developer Amy App Studio). Status in-progress → live, features rewritten from the published listing, Play screenshots added. Source is now `development/completed/PDFReader/Latest/PDFReaderOrigin`.
 - **2026-11-23:** Added `video-meeting` (Meeting - Video Meeting, live). Source is `producation/VideoMettinEascape/OLD/Video Meeting - Escape Lab` (v2.8).
 - **2026-11-23:** Added `gallery-lock` (Gallery, live). Source is `producation/GalleryInjection/DEV/GalleryInspection` (v2.4).
 - **2026-11-02:** Added `messenger-sms-text` (Messenger - SMS Text Messages, live). Source is `producation/BlueMessage` (BlueMessages, v3.4).

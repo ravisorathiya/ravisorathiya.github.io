@@ -6,7 +6,7 @@
 
 # Ravi Sorathiya — Portfolio
 
-**Android developer · Kotlin & Jetpack Compose · 15 apps live on Google Play**
+**Android developer · Kotlin & Jetpack Compose · 16 apps live on Google Play**
 
 ### 🌐 [ravisorathiya.github.io](https://ravisorathiya.github.io/)
 
@@ -79,7 +79,7 @@ publish.cmd         → double-click to publish
 
 | | App | What it is | Status |
 | :---: | --- | --- | --- |
-| <img src="public/images/apps/pdf-reader.webp" width="48" /> | [**PDF Reader & Editor**](https://ravisorathiya.github.io/projects/pdf-reader) | Annotate, sign, edit text, lock, convert & scan PDFs | 🟠 In progress |
+| <img src="public/images/apps/pdf-reader.webp" width="48" /> | [**PDF Reader - PDF Converter**](https://ravisorathiya.github.io/projects/pdf-reader) | Read, sign, convert, merge, scan & lock PDFs | 🟢 [Google Play](https://play.google.com/store/apps/details?id=com.pdfmaker.imagetopdf.converter) |
 | <img src="public/images/apps/phone-call.webp" width="48" /> | [**Phone Call**](https://ravisorathiya.github.io/projects/phone-call) | Default dialer with spam blocking & call themes | 🟢 [Google Play](https://play.google.com/store/apps/details?id=com.phonecall.phone.contact.callerdialer) |
 | <img src="public/images/apps/messages-compose.webp" width="48" /> | [**Messages**](https://ravisorathiya.github.io/projects/messages-compose) | Default SMS & MMS app built in Jetpack Compose | 🟢 [Google Play](https://play.google.com/store/apps/details?id=com.message.textmessenger.smsapp) |
 | <img src="public/images/apps/gallery-pro.webp" width="48" /> | [**Gallery - Photo Gallery**](https://ravisorathiya.github.io/projects/gallery-pro) | Compose gallery with timeline, editor & photo picker | 🟢 [Google Play](https://play.google.com/store/apps/details?id=com.gallery.picturegalleryapp.gallerypro) |

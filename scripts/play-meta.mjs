@@ -31,8 +31,13 @@ for (const p of targets) {
 
   // Set (or replace) the two keys right after playPackage, leaving the rest untouched.
   const file = join(ROOT_DIR, 'content/projects', `${p.slug}.md`)
-  let text = readFileSync(file, 'utf8').replace(/^developer: .*\n/m, '').replace(/^developerUrl: .*\n/m, '')
-  text = text.replace(/^(playPackage: .*\n)/m, `$1developer: ${JSON.stringify(developer)}\ndeveloperUrl: ${developerUrl}\n`)
+  // Accept CRLF checkouts (Windows): `.` doesn't match `\r`, so match the line ending explicitly.
+  let text = readFileSync(file, 'utf8').replace(/^developer: .*\r?\n/m, '').replace(/^developerUrl: .*\r?\n/m, '')
+  const eol = text.includes('\r\n') ? '\r\n' : '\n'
+  text = text.replace(
+    /^(playPackage: .*\r?\n)/m,
+    `$1developer: ${JSON.stringify(developer)}${eol}developerUrl: ${developerUrl}${eol}`,
+  )
   writeFileSync(file, text)
   console.log(`✓ ${p.slug}: ${developer}`)
 }

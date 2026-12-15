@@ -25,11 +25,15 @@ for (const p of targets) {
   const url = `https://play.google.com/store/apps/details?id=${p.playPackage}&hl=en&gl=US`
   const html = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'en' } }).then((r) => r.text())
 
-  // Screenshot <img> tags carry data-screenshot-index; keep listing order, unique images only.
+  // Screenshots carry data-screenshot-index, either on the <img> itself (older markup) or on the
+  // <button> wrapping it (newer markup). Keep listing order, unique images only.
   const shots = []
-  for (const m of html.matchAll(/<img[^>]*src="(https:\/\/play-lh\.googleusercontent\.com\/[^"=]+)=[^"]*"[^>]*data-screenshot-index="(\d+)"/g)) {
-    if (!shots.some((s) => s.base === m[1])) shots.push({ base: m[1], index: Number(m[2]) })
+  const add = (base, index) => {
+    if (!shots.some((s) => s.base === base)) shots.push({ base, index: Number(index) })
   }
+  const IMG = String.raw`src="(https:\/\/play-lh\.googleusercontent\.com\/[^"=]+)=[^"]*"`
+  for (const m of html.matchAll(new RegExp(String.raw`<img[^>]*${IMG}[^>]*data-screenshot-index="(\d+)"`, 'g'))) add(m[1], m[2])
+  for (const m of html.matchAll(new RegExp(String.raw`data-screenshot-index="(\d+)"[^>]*>\s*<img[^>]*${IMG}`, 'g'))) add(m[2], m[1])
   shots.sort((a, b) => a.index - b.index)
   const picked = shots.slice(0, max)
   if (!picked.length) {
