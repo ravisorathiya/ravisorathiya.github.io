@@ -30,7 +30,7 @@ Claude researches the real source code, writes the article as a draft, adds it t
 <!-- posts:start (parsed by scripts/check-content.mjs; keep the table format) -->
 | Slug | Title | Status | Date | Related apps |
 | --- | --- | --- | --- | --- |
-| kotlin-artisan-cli-for-android-developers | kotlin-artisan: I built an artisan-style CLI for Android projects | published | 2026-10-16 | messages-compose |
+| kotlin-artisan-cli-for-android-developers | kotlin-artisan: the artisan for Android developers, from one script to a code generator | published | 2026-10-16 | video-meeting-app |
 | find-ravi-sorathiya-android-developer | Ravi Sorathiya: Android developer, Kotlin & Jetpack Compose | published | 2026-10-06 | messages-compose, gallery-pro, pdf-reader |
 | how-i-use-ai-android-development-workflow | How I shaped AI to fit my Android development workflow | published | 2026-10-05 | pdf-reader, phone-call |
 | pdf-editor-pdfjs-webview-android | Building a PDF editor on Android with pdf.js inside a WebView | published | 2026-10-02 | pdf-reader |
@@ -46,6 +46,7 @@ Claude researches the real source code, writes the article as a draft, adds it t
 
 Newest first. One line per change.
 
+- **2026-12-15:** Rewrote `kotlin-artisan-cli-for-android-developers` for kotlin-artisan v0.26.0 (owner asked): now about the code generator (make:app, make:feature, setups, config folder, re-runnable generators, release builds, agent skills). New title, `updated: 2026-12-15`, slug and date kept; related app is now `video-meeting-app`; terminal replays real v0.26.0 output.
 - **2026-10-16:** Published "kotlin-artisan: I built an artisan-style CLI for Android projects" (owner approved).
 - **2026-10-16:** Drafted "kotlin-artisan: I built an artisan-style CLI for Android projects" (from the `ravioriginfo/kotlin-artisan` v0.2.0 source + real output captured on the Messages project), embedding the `ArtisanTerminal` and `InstallTabs` components.
 - **2026-10-06:** Published "Ravi Sorathiya: Android developer, Kotlin & Jetpack Compose" (owner approved).

@@ -1,9 +1,10 @@
 ---
-title: "kotlin-artisan: I built an artisan-style CLI for Android projects"
-description: "Why I turned my PowerShell project script into an open-source Kotlin CLI: one word for dark mode, font scale, screenshots, missing translations and Firebase."
+title: "kotlin-artisan: the artisan for Android developers, from one script to a code generator"
+description: "How my PowerShell script grew into kotlin-artisan 0.26: one command for a whole Android app, a feature, Firebase, ads or a release build, and skills for AI agents."
 date: 2026-10-16
-tags: ["Android", "Kotlin", "Open Source", "CLI", "Developer Tools", "adb"]
-relatedProjects: ["messages-compose"]
+updated: 2026-12-15
+tags: ["Android", "Kotlin", "Open Source", "CLI", "Code Generation", "Developer Tools", "AI Agents"]
+relatedProjects: ["video-meeting-app"]
 draft: false
 ---
 
@@ -12,100 +13,139 @@ import ArtisanTerminal from '/src/components/oss/ArtisanTerminal.vue'
 import InstallTabs from '/src/components/oss/InstallTabs.vue'
 </script>
 
-Laravel developers type `php artisan make:controller` and get on with their day. Android developers type `adb shell cmd uimode night yes`, look up the font-scale setting *again*, and click through three Firebase screens to reach Crashlytics for the right project.
+Laravel developers type `php artisan make:controller` and get on with their day. Android developers start every new app by rebuilding the same week of plumbing: modules, Firebase, ads, a theme, a splash, a language screen, settings, release signing. Then they copy it into the next app, and the copies drift.
 
-So I built **[kotlin-artisan](/open-source/kotlin-artisan)**: an `artisan`-style command line for Android projects. It's open source (MIT), written in Kotlin, and runs anywhere a JDK runs.
+So I built **[kotlin-artisan](/open-source/kotlin-artisan)**: **the artisan for Android developers**. It's open source (MIT), written in Kotlin, and runs on Windows, macOS and Linux. Version 0.26.0 is a very different tool from the 0.2.0 I first wrote about here, so this article is rewritten for it.
 
-<ArtisanTerminal :only="['app', 'dark', 'strings', 'doctor']" compact />
+<ArtisanTerminal :only="['make', 'strings', 'doctor', 'version']" compact />
 
-*That terminal replays real output, captured from v0.2.0 on my [Messages app](/projects/messages-compose). The paths and device serial are masked.*
+*That terminal replays real output from v0.26.0, captured on a scratch copy of my [video meeting app](/projects/video-meeting-app), which itself was made by `artisan make:app`. Local paths, package paths and the device serial are masked.*
 
 ## Where it came from
 
 It started as a PowerShell script that lived in one project. It switched the phone theme, pulled screenshots into my notes folder, and counted missing translations. Every new project got a copy, and every copy drifted.
 
-**kotlin-artisan is a Kotlin rewrite of that script.** It's one tool that works in any Gradle project, on Windows, macOS and Linux, with no copy per project.
+The first kotlin-artisan (0.2.0) was a Kotlin rewrite of that script: phone switches and checks, one word each. It was useful, but the real time sink wasn't typing adb commands. It was **writing the same setup into every new app**. So artisan became what `php artisan` really is: a code generator.
 
-## Zero setup: it reads your Gradle files
+## One command, a whole app
 
-Run `artisan` anywhere inside a project and it walks up the folders until it finds `settings.gradle(.kts)`. From there it works everything out **without running Gradle**, just by reading the files:
+Create an "Empty Views Activity" project in Android Studio, then:
 
-- **Modules:** every `include(...)`, Kotlin or Groovy DSL, including multi-line includes and `project(":x").projectDir = file("...")` overrides.
-- **App module:** the module whose build file applies `com.android.application` (it prefers `:app` when there are several).
-- **applicationId, versionName, versionCode:** from the app module's build file (`namespace` is the fallback for the id).
-- **Firebase project:** `project_info.project_id` from `google-services.json`, so `open:firebase` lands on *your* project.
+```sh
+artisan make:app          # asks for one brand colour, then one module or many
+```
+
+You get 11 core modules by layer (foundation, integration, platform), Firebase, ads, Play update and review, a theme for light and dark generated from that one colour, 4 connected screens (Splash, Language, Main, Settings), one `Bootstrap` chain in `App.kt`, and the `:ai` workspace. It ends with a build.
+
+```
+:app ──► :core:platform:bootstrap        (the app depends on this one module only)
+
+platform     base (BaseActivity, BaseViewModel) · bootstrap (the one init chain)
+   ▼
+integration  firebase · ads · playstore
+   ▼
+foundation   common · prefs · theme · anim · network · config
+```
+
+A module uses only its own layer or the ones below it. My [video meeting app](/projects/video-meeting-app) is built on exactly this base.
+
+## Features and screens, wired
+
+```sh
+artisan make:feature editor            # :feature:editor, wired in with a route
+artisan make:feature gallery --layers  # :presentation, :domain and :data side by side
+artisan make:screen preview            # one screen in the module you pick
+```
+
+The terminal above shows a real `make:feature meeting`: 25 files created or changed. That's the module, an Activity, ViewModel, State, Action and Event, the layout, the texts in all 12 language folders, the manifest entry, the route, and 5 analytics events in `event.md`. Any module can now open it:
 
 ```kotlin
-// Simplified from Project.kt: walk up to the Gradle root
-fun find(start: File): Project? {
-    var dir: File? = start.absoluteFile
-    while (dir != null) {
-        if (SETTINGS.any { File(dir, it).isFile }) return Project(dir, loadConfig(dir))
-        dir = dir.parentFile
-    }
-    return null
+open(Routes.MEETING)
+```
+
+Generated ViewModels load their own data the first time the screen shows (`onStart()`), not again after a rotation, and a `ViewModelConfig` changes that in one line when a screen needs something else.
+
+## Add a setup to any project
+
+Not every project starts from `make:app`, so each piece is its own generator too:
+
+| Command | What it writes |
+|---|---|
+| `make:firebase` | Events, Crashlytics, Performance, Remote Config from one-line keys, logging, the Event Box |
+| `make:ads` | Banner, native, interstitial, app open, splash, exit sheet, GDPR, a More Apps fallback. One line per placement |
+| `make:network` | Retrofit + OkHttp; `safeCall { }` never throws, retries, and knows "no internet" |
+| `make:lang` | Every string in 11 languages (or the ones you name) and the Android 13 locale config |
+
+## Every switch in one folder
+
+In 0.26.0 the app's switches moved into `:core:foundation:config`, one file per concern, like Laravel's `config/`: `app.kt` for the two release flips, `ads.kt`, `splash.kt`, `language.kt`, `anim.kt` and more. Change one line and build:
+
+```kotlin
+object LanguageConfig {
+    const val SHOW_FIRST_LAUNCH = true
+    val LOADER = LangLoader.NONE   // no radar while the language ad loads
 }
 ```
 
-If a guess is wrong, `artisan.json` overrides it. Every key is optional.
+Gradle reads the same files, so a release build with test ads stops and names the file to fix (`config/app.kt: LIVE_ADS = false`). Apps made before 0.26.0 move over by themselves: the next `make:firebase` or `make:ads` writes the config module, moves every old switch to its file and rewrites the imports.
 
-## Pickers instead of memorising
+## Safe to run again
 
-I don't want to remember 40 commands, and nobody else does either. So groups are commands too:
+A generator you only run once is a template. A generator you can **run again** is a tool. That's the rule I care about most:
 
-- `artisan app` shows a numbered table of every `app:` command. Pick one with a number.
-- Leave out a value (`artisan app:font`) and it shows the choices: Small, Default, Large, Larger, Huge.
-- Enter cancels. A typo gets a "Did you mean…" hint.
+- Re-run a generator after an artisan update: it refreshes the files artisan owns and **never touches the files your app owns**. A file you edited gets the new version next to it as `.new`.
+- `artisan purge <name>` takes a setup out again. It shows everything first, stops if your code still uses it, and `artisan purge undo` brings it back.
+- artisan tells you when a release is out and asks "Update first?" before a generator, so you never generate with old templates.
 
-It's a small detail, but it's why I actually use the tool instead of going back to typing adb commands by hand.
+It's also tested like a tool you depend on: 166 unit tests, and CI that builds, tests and smoke-runs the CLI on Windows, macOS and Linux for every change.
 
-## Phone switches for QA
+## Ship a release
 
-Before every release I check the same things on a real phone: dark theme, a large font, landscape, the app in each language. Each one is now a single word:
+```sh
+artisan bump minor
+artisan make:aab --release   # the Play bundle, plus a universal APK to install
+```
+
+Builds land in the `:ai` workspace's `release/` folder with your name, the app, the version and the date in the file name. The signing key and its passwords sit in the same folder (git-ignored), and release builds get R8 rules that were tested on a phone, plus an obfuscation dictionary.
+
+## Built for AI agents
+
+I build with coding agents every day (more in [how I shaped AI to fit my workflow](/blog/how-i-use-ai-android-development-workflow)), so artisan is built for them as much as for people:
+
+```sh
+artisan install:skills    # skills for Claude Code, Codex and Cursor
+```
+
+It writes one skill per area the project has: placing an ad, adding a screen, Firebase keys, logging, permissions, `@Keep` for reflection, a release build, ViewModel tests. One `artisan` skill tells the agent **which generator to run instead of hand-writing the code**. Generators keep the skills current. When an agent runs artisan, tables print as compact tab-separated rows instead of boxes: about half the size, never truncated.
+
+## Still one word for the daily chores
+
+The phone switches from 0.2.0 are still there, and there are more of them:
 
 ```sh
 artisan app:install        # build + install + launch the debug app
-artisan app:dark on        # dark theme       (app:light to go back)
-artisan app:font 1.3       # larger font      (app:font reset)
-artisan app:rotate land    # lock landscape   (app:rotate auto)
-artisan app:lang de        # per-app language (Android 13+)
-artisan app:shot           # screenshot straight into the notes assets folder
+artisan app:dark on        # dark theme
+artisan app:font 1.3       # larger font
+artisan app:reset-perms    # test the first-run permission flow again
+artisan app:demo on        # clean status bar for store screenshots
+artisan check:strings      # missing translations, per module and language
+artisan check:events       # analytics events in code vs. event.md
 ```
 
-Under the hood these are plain adb calls (`cmd uimode night`, `settings put system font_scale`, `cmd locale set-app-locales`). The point is that I no longer have to remember them.
-
-## Missing translations, per module
-
-My apps ship in several languages, and the bug I kept hitting was one missing string in one language in one module. `artisan check:strings` prints one row per module and one column per language. Green means complete. A number tells you how many keys are missing.
-
-![artisan check:strings output: a table of modules by languages](/images/oss/kotlin-artisan/strings.svg)
-
-`-v` lists the key names, and `artisan check:strings de` checks just one language.
-
-## A notes workspace that AI agents can use too
-
-`artisan init notes` creates a plain-Markdown workspace: versions, phases, bugs, plans, and an `assets/` folder where `app:shot` and `app:record` save their files. `make:bug`, `status` and `list:verify` keep it tidy.
-
-I use it as cross-session memory for AI coding agents, the same idea as in [how I shaped AI to fit my workflow](/blog/how-i-use-ai-android-development-workflow). Because it's just Markdown in the repo, it works just as well for a human team.
-
-## Small details that matter
-
-- **Your own commands:** add `"deploy:beta": { "run": "./gradlew appDistributionUploadRelease" }` to `artisan.json` and it shows up in a `deploy` picker.
-- **Updates:** `artisan self:update` installs the latest release. A background check runs at most once a day, never delays a command by more than about 1.5 s, and stays quiet offline and on CI.
-- **Readable output:** coloured boxed tables built with [Mordant](https://github.com/ajalt/mordant) that fit the terminal width, with an ASCII fallback.
+`artisan hooks install` turns the two checks into a pre-commit hook. Leave out any argument and artisan asks or shows a picker, and plain `artisan` searches every command as you type.
 
 ## Try it
 
-You need Java 17+ (Android Studio's bundled JDK works) and, for the phone commands, `adb` on your PATH.
+You need Java 17+ and, for the phone commands, `adb`. Android Studio has both, and `artisan setup` puts them on your PATH.
 
 <InstallTabs />
 
-Then run `artisan doctor` in any Android project. It checks Java, the SDK, adb, the phone, git and notes, and tells you what's missing.
+Then run `artisan doctor` in any Android project, or `artisan make:app` on a fresh one. Every command has a guide in the [documentation](https://ravisorathiya.github.io/kotlin-artisan/).
 
 ## Takeaways
 
-- **Wrap your daily chores in words.** Each one saves only seconds, but they add up, and you stop putting off the checks you'd otherwise skip.
-- **Detect, don't configure.** Reading the Gradle files gets you almost all of the setup for free. The config file is only for exceptions.
-- **Pickers beat docs.** A numbered menu is the best way to make a CLI discoverable.
+- **Generate setups, not snippets.** The time goes into wiring a module into the app, not into writing one class.
+- **Make generators safe to re-run.** Owning some files and never touching the rest is what lets a generator keep improving your app after day one.
+- **Write for agents too.** Skills plus plain-text output turn an AI agent from a code writer into a generator caller.
 
-The code is on [GitHub](https://github.com/ravioriginfo/kotlin-artisan). Issues and PRs are welcome, and a star helps other Android devs find it.
+The code is on [GitHub](https://github.com/ravisorathiya/kotlin-artisan). Ideas, issues and PRs are welcome, and a star helps other Android devs find it.

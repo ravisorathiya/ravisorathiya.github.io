@@ -5,7 +5,8 @@
 // after mount, pause while off-screen, and stop for good once the visitor picks a tab.
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useIntersectionObserver, usePreferredReducedMotion } from '@vueuse/core'
-// Real output from v0.2.0 run on the Messages project (paths and device serial masked).
+// Real output from v0.26.0 run on a scratch copy of my VideoMetting project, an app made by
+// make:app (local paths, package paths and the device serial masked).
 import allDemos from '../../data/artisan-demos.json'
 
 const props = defineProps({
@@ -84,7 +85,7 @@ onBeforeUnmount(() => {
       <span class="flex gap-1.5" aria-hidden="true">
         <span class="size-3 rounded-full bg-red-400" /><span class="size-3 rounded-full bg-amber-400" /><span class="size-3 rounded-full bg-emerald-400" />
       </span>
-      <span class="truncate font-mono text-xs text-slate-500">kotlin-artisan — ~/Messages</span>
+      <span class="truncate font-mono text-xs text-slate-500">kotlin-artisan — ~/VideoMetting</span>
       <span class="ml-auto hidden font-mono text-[10px] tracking-wider text-slate-600 uppercase sm:inline">real output</span>
     </div>
 

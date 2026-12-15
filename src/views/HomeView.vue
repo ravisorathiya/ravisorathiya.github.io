@@ -177,7 +177,7 @@ const phoneTilt = computed(() => {
               </h2>
               <p class="mt-3 text-lg font-semibold text-slate-800 dark:text-slate-200">{{ artisan.tagline }}</p>
               <p class="mt-2 text-slate-600 dark:text-slate-400">
-                A Laravel-artisan-style CLI I built for Android projects. Dark mode, font scale, screenshots, missing translations, Crashlytics: one word each.
+                The artisan for Android developers: what <code class="font-mono text-violet-700 dark:text-violet-300">php artisan</code> is to Laravel, built the Android way. A code generator I built and use on every app: a whole app, a feature, Firebase, ads or a release build, from one command. Now at v{{ artisan.version }}, tested on Windows, macOS and Linux.
               </p>
               <ul class="mt-5 space-y-2">
                 <li v-for="pt in artisan.points" :key="pt.title" class="flex gap-2 text-sm text-slate-700 dark:text-slate-300">
@@ -188,7 +188,7 @@ const phoneTilt = computed(() => {
               <InstallTabs :show-source="false" class="mt-6" />
               <div class="mt-6 flex flex-wrap gap-3">
                 <RouterLink :to="artisan.path" class="btn-primary">
-                  Explore the CLI <AppIcon name="arrow" class="size-4" />
+                  Explore kotlin-artisan <AppIcon name="arrow" class="size-4" />
                 </RouterLink>
                 <a :href="artisan.repo" target="_blank" rel="noopener" class="btn-ghost">
                   <AppIcon name="star" class="size-4" /> Star on GitHub

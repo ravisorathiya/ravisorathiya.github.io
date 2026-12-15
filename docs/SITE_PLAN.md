@@ -30,7 +30,7 @@ Showcase Ravi Sorathiya as an **Android developer (Kotlin, Jetpack Compose)**, c
 | `/blog` | `BlogIndexView.vue` | Dev Notes list, tag filter (`?tag=`), RSS link. Exists only when ≥ 1 published post. |
 | `/blog/:slug` | `BlogPostView.vue` | Article, table of contents, related apps, older/newer |
 | `/open-source` | `OssIndexView.vue` | Index of my open-source tools (`ossTools` in `src/data/oss.js`), one card each |
-| `/open-source/kotlin-artisan` | `OssArtisanView.vue` | Landing page for my open-source CLI: hero + install tabs, use-case blocks, real-output screenshots (lightbox), command explorer, `artisan.json`, notes workspace, CTA. `SoftwareApplication` JSON-LD, share image `og/oss/kotlin-artisan.png` |
+| `/open-source/kotlin-artisan` | `OssArtisanView.vue` | Landing page for my open-source code generator: hero + install tabs + docs link, three ideas, **reliability** (proof numbers + list), use-case blocks, real-output screenshots (lightbox), command explorer, config folder, `:ai` workspace + agent skills, CTA. `SoftwareApplication` JSON-LD, share image `og/oss/kotlin-artisan.png` |
 | `/contact` | `ContactView.vue` | Email, socials, mailto form |
 | `/404` | `NotFoundView.vue` | Not found (`noindex`) |
 
@@ -83,7 +83,7 @@ Reading time is computed automatically. The article **list** (published, drafts,
 
 ### Open-source tools: `src/data/oss.js`
 Not Markdown and not `projectSchema` (a CLI has no Play listing or app type). `artisan` holds the facts from the tool's own README (install commands, use cases, command groups, config sample); `ossPages` feeds pre-rendering, the sitemap, search and the palette. Plain JS so `vite.config.js` and `scripts/og.mjs` can import it.
-- `src/data/artisan-demos.json`: **real** terminal output (v0.2.0, run on a scratch copy of the Messages project, paths + device serial masked) replayed by `components/oss/ArtisanTerminal.vue`. Phone commands (`app:dark`, `app:font`) use the exact strings from the tool's source.
+- `src/data/artisan-demos.json`: **real** terminal output (v0.26.0, run on a scratch copy of the VideoMetting project, an app made by `make:app`; local paths, package paths + device serial masked; regenerated from `--table` captures) replayed by `components/oss/ArtisanTerminal.vue`. Phone commands (`app:dark`, `app:font`) use the exact strings from the tool's source.
 - `public/images/oss/kotlin-artisan/*.svg`: the same captures as static terminal frames (spaces are U+00A0 so browsers don't collapse them).
 
 ### Code snippets: `content/snippets/<slug>.md`
@@ -194,6 +194,7 @@ Newest first. Record decisions that a future agent might otherwise undo.
 
 | Date | Decision |
 | --- | --- |
+| 2026-12-15 | kotlin-artisan rebranded for **v0.26.0** (repo moved to github.com/ravisorathiya/kotlin-artisan, docs at ravisorathiya.github.io/kotlin-artisan/): positioned as "the artisan for Android developers", a code generator (make:app, make:feature, setups) rather than a QA CLI, with a reliability section backed by repo facts (tests, CI on 3 OSes, releases, docs). The article was rewritten in place (slug kept, `updated:` set). |
 | 2026-10-16 | Marketing for my open-source CLI **kotlin-artisan** (github.com/ravioriginfo/kotlin-artisan): a home block after Selected work, a landing page at `/open-source/kotlin-artisan`, a footer link and a Dev Notes article. Open-source tools get their own data module (`src/data/oss.js`) and route, **not** `content/projects` (projectSchema is for Android apps). Demos must be real captured output, never invented. Violet accent is used only for this open-source branding. |
 | 2026-10-08 | Favicon is the profile photo (owner request, for Google results and browser tabs). `npm run icons` builds `favicon.ico` (16/32/48) and `favicon-96.png` as round crops of `public/images/avatar.webp`, plus square `apple-touch-icon` / maskable and round PWA icons. The old "RS" `favicon.svg` was removed. |
 | 2026-10-08 | Home page gets a "How I build" code showcase after Selected work: tabs for 10 modern-Android techniques (Compose, Flow, Hilt, Clean Architecture, Room, WorkManager, Media3, CameraX, Baseline Profiles, Gradle KTS). The layout follows Laravel's home page (owner request): a vertical list on desktop whose active item expands to show its description, and an underlined tab strip on phones. There are no pill chips. Each tab is a Markdown snippet in `content/snippets/` with tappable line notes; the Compose tab has a clickable preview. Samples are simplified and inspired by the apps, never real source. |

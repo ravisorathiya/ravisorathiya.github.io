@@ -143,16 +143,16 @@ function ossCard(t) {
     h('div', { position: 'absolute', top: -180, left: -140, width: 560, height: 560, borderRadius: 9999, backgroundColor: 'rgba(139,92,246,0.30)', filter: 'blur(90px)' }),
     h('div', { position: 'absolute', bottom: -220, right: -140, width: 600, height: 600, borderRadius: 9999, backgroundColor: 'rgba(16,185,129,0.25)', filter: 'blur(90px)' }),
     h('div', { flexDirection: 'column', gap: 22 },
-      h('div', { gap: 14 }, pill('Open source · MIT', '#c4b5fd'), pill('CLI for Android devs', '#6ee7b7')),
+      h('div', { gap: 14 }, pill('Open source · MIT', '#c4b5fd'), pill('Code generator for Android', '#6ee7b7'), pill(`v${t.version}`, '#e2e8f0')),
       h('div', { ...mono, fontSize: 84, fontWeight: 700, letterSpacing: -2, gap: 26 }, h('div', { color: '#34d399' }, '$'), h('div', {}, t.name)),
       h('div', { fontSize: 34, fontWeight: 600, color: '#e2e8f0' }, t.tagline),
     ),
     h('div', { flexDirection: 'column', gap: 10, padding: '22px 28px', borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.10)' },
-      line('artisan app:dark on', 'Theme: DARK', '#4ade80'),
-      line('artisan check:strings', 'Total missing: 2', '#facc15'),
-      line('artisan app:font 1.3', 'Font scale: 1.3', '#4ade80'),
+      line('artisan make:app', '11 core modules, 4 screens', '#4ade80'),
+      line('artisan make:feature meeting', '25 files, wired', '#4ade80'),
+      line('artisan doctor', 'All good.', '#4ade80'),
     ),
-    footer('github.com/ravioriginfo/kotlin-artisan'),
+    footer('github.com/ravisorathiya/kotlin-artisan'),
   )
 }
 
