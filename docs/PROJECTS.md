@@ -27,6 +27,7 @@ _(empty)_
 <!-- registry:start (parsed by scripts/check-projects.mjs; keep the table format) -->
 | Slug | Title | Status | Type | Featured | Play package | Source folder |
 | --- | --- | --- | --- | --- | --- | --- |
+| video-meeting-app | Video Meeting App | in-progress | Productivity | | — | `development/ongoing/VideoMetting` |
 | pdf-reader | PDF Reader - PDF Converter | live | Productivity | yes | com.pdfmaker.imagetopdf.converter | `development/completed/PDFReader/Latest/PDFReaderOrigin` |
 | phone-call | Phone Call | live | Dialer & Contacts | yes | com.phonecall.phone.contact.callerdialer | `producation/PhoneCall_ZombiApp/1.7/PhoneCall_ZombiApp` |
 | messages-compose | Messages | live | Messaging | yes | com.message.textmessenger.smsapp | `producation/Message/1.1/Messages_tiana_15_05_2026` |
@@ -45,7 +46,7 @@ _(empty)_
 | video-meeting | Meeting - Video Meeting | live | Productivity | | com.onlinemeeting.zoummeetingvideoconfrance | `producation/VideoMettinEascape/OLD/Video Meeting - Escape Lab` |
 <!-- registry:end -->
 
-**Totals:** 16 apps, all live.
+**Totals:** 17 apps: 16 live · 1 in progress.
 
 ---
 
@@ -69,6 +70,7 @@ Apps that were deliberately removed or skipped. Before adding a new project, che
 
 Newest first. One line per change to the project list.
 
+- **2026-12-15:** Added `video-meeting-app` (Video Meeting App, in-progress), the app I am building now; it takes over the home page "currently building" spotlight. Source is `development/ongoing/VideoMetting` (`com.video.maker.videometting`). Icon rendered from its adaptive launcher icon (the mipmap PNGs are still the default Android icon).
 - **2026-12-15:** `pdf-reader` is now live on Google Play as **PDF Reader - PDF Converter** (`com.pdfmaker.imagetopdf.converter`, developer Amy App Studio). Status in-progress → live, features rewritten from the published listing, Play screenshots added. Source is now `development/completed/PDFReader/Latest/PDFReaderOrigin`.
 - **2026-11-23:** Added `video-meeting` (Meeting - Video Meeting, live). Source is `producation/VideoMettinEascape/OLD/Video Meeting - Escape Lab` (v2.8).
 - **2026-11-23:** Added `gallery-lock` (Gallery, live). Source is `producation/GalleryInjection/DEV/GalleryInspection` (v2.4).

@@ -37,7 +37,10 @@ useSeo({
 })
 
 const featured = computed(() => projects.filter((p) => p.featured))
-const flagship = projects.find((p) => p.slug === 'pdf-reader')
+// The spotlight shows what I'm building right now (the first in-progress app, by `order`);
+// with nothing in progress it falls back to the flagship PDF app.
+const flagship = projects.find((p) => p.status === 'in-progress') ?? projects.find((p) => p.slug === 'pdf-reader')
+const flagshipBuilding = flagship?.status === 'in-progress'
 const topSkills = computed(() => skills.flatMap((g) => g.items).slice(0, 18))
 const heroIcons = projects.filter((p) => p.icon && p.status === 'live').slice(0, 9)
 
@@ -218,7 +221,7 @@ const phoneTilt = computed(() => {
           <div class="grid items-center gap-10 lg:grid-cols-[auto_1fr]">
             <img :src="flagship.icon" :alt="flagship.title" class="size-28 rounded-3xl shadow-xl sm:size-36" />
             <div>
-              <p class="font-mono text-sm text-amber-600 dark:text-amber-400">// currently building</p>
+              <p class="font-mono text-sm text-amber-600 dark:text-amber-400">{{ flagshipBuilding ? '// currently building' : '// flagship' }}</p>
               <h2 class="mt-2 text-3xl font-bold sm:text-4xl">{{ flagship.title }}</h2>
               <p class="mt-3 max-w-2xl text-lg text-slate-600 dark:text-slate-400">{{ flagship.summary }}</p>
               <ul class="mt-6 grid gap-2 sm:grid-cols-2">

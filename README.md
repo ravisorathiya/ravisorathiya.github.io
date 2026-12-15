@@ -32,7 +32,8 @@
 | 👤 About & tech explorer | https://ravisorathiya.github.io/about |
 | 📱 All apps (search + filters) | https://ravisorathiya.github.io/projects |
 | 🟢 Only apps live on Google Play | https://ravisorathiya.github.io/projects?status=live |
-| 📄 Flagship — PDF Reader & Editor | https://ravisorathiya.github.io/projects/pdf-reader |
+| 🛠️ Currently building — Video Meeting App (Clean Architecture) | https://ravisorathiya.github.io/projects/video-meeting-app |
+| 📄 Flagship — PDF Reader - PDF Converter | https://ravisorathiya.github.io/projects/pdf-reader |
 | ⌨️ Open source — kotlin-artisan CLI | https://ravisorathiya.github.io/open-source/kotlin-artisan |
 | 📝 Dev Notes (blog) | https://ravisorathiya.github.io/blog |
 | 📡 RSS feed | https://ravisorathiya.github.io/blog/rss.xml |
@@ -84,7 +85,7 @@ publish.cmd         → double-click to publish
 | <img src="public/images/apps/messages-compose.webp" width="48" /> | [**Messages**](https://ravisorathiya.github.io/projects/messages-compose) | Default SMS & MMS app built in Jetpack Compose | 🟢 [Google Play](https://play.google.com/store/apps/details?id=com.message.textmessenger.smsapp) |
 | <img src="public/images/apps/gallery-pro.webp" width="48" /> | [**Gallery - Photo Gallery**](https://ravisorathiya.github.io/projects/gallery-pro) | Compose gallery with timeline, editor & photo picker | 🟢 [Google Play](https://play.google.com/store/apps/details?id=com.gallery.picturegalleryapp.gallerypro) |
 
-➡️ **[See all 16 apps →](https://ravisorathiya.github.io/projects)**
+➡️ **[See all 17 apps →](https://ravisorathiya.github.io/projects)**
 
 ---
 

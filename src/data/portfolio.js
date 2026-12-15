@@ -25,7 +25,7 @@ export const profile = {
   bio: [
     'I build native Android apps end to end: architecture, UI, background work, monetization and release. Most of my work lives on Google Play, where apps have to be fast, stable and pass strict policy review.',
     'A lot of it sits close to the platform — replacement phone dialers built on InCallService and CallScreeningService, default SMS/MMS messengers, exact-alarm scheduling, home-screen widgets, and media apps that handle Android 14 partial photo access.',
-    'Right now I am building a full PDF reader and editor: pdf.js running inside a WebView bridged to Kotlin, with annotation, signatures, in-place text editing, form filling, password lock and a camera document scanner, split across ~15 Clean Architecture modules.',
+    'Right now I am building a video meeting app on a strict, modular Clean Architecture base: layered core modules where dependencies only point down, separate domain and data layers, and one bootstrap chain that wires theme, analytics, ads and Play Store updates. Before it, I shipped a PDF reader and converter built on pdf.js inside a WebView bridged to Kotlin, across ~15 Clean Architecture modules.',
   ],
 }
 
