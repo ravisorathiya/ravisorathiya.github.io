@@ -46,6 +46,7 @@ Claude researches the real source code, writes the article as a draft, adds it t
 
 Newest first. One line per change.
 
+- **2027-01-01:** Updated `kotlin-artisan-cli-for-android-developers` for kotlin-artisan v0.31.0 (owner asked): new sections on generated tests, the dashboard, `artisan prompt` and edge cases; 12 core modules, `:config`, routes. `updated: 2027-01-01`; slug, title and date kept; terminal replays real v0.31.0 output.
 - **2026-12-15:** Rewrote `kotlin-artisan-cli-for-android-developers` for kotlin-artisan v0.26.0 (owner asked): now about the code generator (make:app, make:feature, setups, config folder, re-runnable generators, release builds, agent skills). New title, `updated: 2026-12-15`, slug and date kept; related app is now `video-meeting-app`; terminal replays real v0.26.0 output.
 - **2026-10-16:** Published "kotlin-artisan: I built an artisan-style CLI for Android projects" (owner approved).
 - **2026-10-16:** Drafted "kotlin-artisan: I built an artisan-style CLI for Android projects" (from the `ravioriginfo/kotlin-artisan` v0.2.0 source + real output captured on the Messages project), embedding the `ArtisanTerminal` and `InstallTabs` components.

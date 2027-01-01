@@ -148,9 +148,9 @@ function ossCard(t) {
       h('div', { fontSize: 34, fontWeight: 600, color: '#e2e8f0' }, t.tagline),
     ),
     h('div', { flexDirection: 'column', gap: 10, padding: '22px 28px', borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.10)' },
-      line('artisan make:app', '11 core modules, 4 screens', '#4ade80'),
-      line('artisan make:feature meeting', '25 files, wired', '#4ade80'),
-      line('artisan doctor', 'All good.', '#4ade80'),
+      line('artisan make:app', '12 core modules, 4 screens', '#4ade80'),
+      line('artisan app:dashboard', 'your app on one page', '#4ade80'),
+      line('artisan prompt gallery', 'copied for your AI agent', '#4ade80'),
     ),
     footer('github.com/ravisorathiya/kotlin-artisan'),
   )

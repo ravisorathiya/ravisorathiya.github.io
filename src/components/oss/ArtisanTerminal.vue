@@ -5,7 +5,7 @@
 // after mount, pause while off-screen, and stop for good once the visitor picks a tab.
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useIntersectionObserver, usePreferredReducedMotion } from '@vueuse/core'
-// Real output from v0.26.0 run on a scratch copy of my VideoMetting project, an app made by
+// Real output from v0.31.0 run on a scratch copy of my VideoMetting project, an app made by
 // make:app (local paths, package paths and the device serial masked).
 import allDemos from '../../data/artisan-demos.json'
 

@@ -177,7 +177,7 @@ const phoneTilt = computed(() => {
               </h2>
               <p class="mt-3 text-lg font-semibold text-slate-800 dark:text-slate-200">{{ artisan.tagline }}</p>
               <p class="mt-2 text-slate-600 dark:text-slate-400">
-                The artisan for Android developers: what <code class="font-mono text-violet-700 dark:text-violet-300">php artisan</code> is to Laravel, built the Android way. A code generator I built and use on every app: a whole app, a feature, Firebase, ads or a release build, from one command. Now at v{{ artisan.version }}, tested on Windows, macOS and Linux.
+                The artisan for Android developers: what <code class="font-mono text-violet-700 dark:text-violet-300">php artisan</code> is to Laravel, built the Android way. One command writes a whole app or a feature, with tests that pass. Then it shows you the app on one page and hands your AI agent the next job. Now at v{{ artisan.version }}, tested on Windows, macOS and Linux.
               </p>
               <ul class="mt-5 space-y-2">
                 <li v-for="pt in artisan.points" :key="pt.title" class="flex gap-2 text-sm text-slate-700 dark:text-slate-300">
@@ -192,6 +192,9 @@ const phoneTilt = computed(() => {
                 </RouterLink>
                 <a :href="artisan.repo" target="_blank" rel="noopener" class="btn-ghost">
                   <AppIcon name="star" class="size-4" /> Star on GitHub
+                </a>
+                <a :href="artisan.demo" target="_blank" rel="noopener" class="btn-ghost">
+                  <AppIcon name="grid" class="size-4" /> Dashboard demo
                 </a>
               </div>
             </div>
